@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>brud.tattoo — Booking Form</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body>
+
+  <header class="fade-in">
+
+    <div class="logo">
+
+      <!-- PLACEHOLDER FOR LOGO -->
+
+      <!-- Example: <img src="logo.png" alt="brud.tattoo logo"> -->
+
+      <h1>brud.tattoo</h1>
+
+    </div>
+
+    <p class="subtitle">Fill out the form below to start your tattoo project.</p>
+
+  </header>
+
+
+
+  <main>
+
+    <form 
+
+      id="tattoo-form"
+
+      action="https://formspree.io/f/your-form-id" 
+
+      method="POST" 
+
+      enctype="multipart/form-data" 
+
+      class="booking-form fade-in">
+
+
+
+      <label>Full Name
+
+        <input type="text" name="full-name" required />
+
+      </label>
+
+
+
+      <label>Email Address
+
+        <input type="email" name="email" required />
+
+      </label>
+
+
+
+      <label>Phone Number
+
+        <input type="tel" name="phone" required />
+
+      </label>
+
+
+
+      <label>Do you already have tattoos?
+
+        <select name="have-tattoos" required>
+
+          <option value="">Select an option</option>
+
+          <option value="Yes">Yes</option>
+
+          <option value="No">No</option>
+
+          <option value="First tattoo">This will be my first tattoo</option>
+
+        </select>
+
+      </label>
+
+
+
+      <label>Have you been tattooed by me before?
+
+        <select name="been-before" required>
+
+          <option value="">Select an option</option>
+
+          <option value="Yes">Yes</option>
+
+          <option value="No">No</option>
+
+        </select>
+
+      </label>
+
+
+
+      <label>Upload reference photos
+
+        <input type="file" name="references" multiple accept="image/*" />
+
+      </label>
+
+
+
+      <label>Describe your idea
+
+        <textarea name="description" rows="4" placeholder="Tell me briefly about your tattoo idea..." required></textarea>
+
+      </label>
+
+
+
+      <label>Placement on the body
+
+        <input type="text" name="placement" placeholder="e.g. forearm, shoulder..." required />
+
+      </label>
+
+
+
+      <label>Approximate size
+
+        <input type="text" name="size" placeholder="e.g. 5x10 cm" required />
+
+      </label>
+
+
+
+      <label>Preferred appointment time
+
+        <input type="text" name="time" placeholder="e.g. weekends, weekdays, mornings..." required />
+
+      </label>
+
+
+
+      <button type="submit">Send Request</button>
+
+    </form>
+
+
+
+    <!-- success message -->
+
+    <div id="success-message" class="hidden">Thank you! Your request has been sent.</div>
+
+  </main>
+
+
+
+  <footer class="fade-in">
+
+    <p>© 2025 brud.tattoo — Raleigh, North Carolina</p>
+
+  </footer>
+
+
+
+  <script>
+
+    // плавное появление элементов при загрузке
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+      document.querySelectorAll(".fade-in").forEach(el => {
+
+        el.classList.add("visible");
+
+      });
+
+    });
+
+
+
+    // обработка отправки формы
+
+    const form = document.getElementById("tattoo-form");
+
+    const successMsg = document.getElementById("success-message");
+
+
+
+    form.addEventListener("submit", async (e) => {
+
+      e.preventDefault();
+
+
+
+      const formData = new FormData(form);
+
+
+
+      try {
+
+        const response = await fetch(form.action, {
+
+          method: form.method,
+
+          body: formData,
+
+          headers: { Accept: "application/json" }
+
+        });
+
+
+
+        if (response.ok) {
+
+          form.reset();
+
+          successMsg.classList.remove("hidden");
+
+          successMsg.classList.add("visible");
+
+          window.scrollTo({ top: 0, behavior: "smooth" });
+
+
+
+          setTimeout(() => {
+
+            successMsg.classList.remove("visible");
+
+            successMsg.classList.add("hidden");
+
+          }, 4000);
+
+        } else {
+
+          alert("Something went wrong. Please try again.");
+
+        }
+
+      } catch (error) {
+
+        alert("Error sending form. Please try again later.");
+
+      }
+
+    });
+
+  </script>
+
+</body>
+
+</html>
+
